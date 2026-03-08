@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_NAME: "k8s-lab-configmap"
+  APP_VERSION: "2.0.0"
+  APP_PORT: "8080"
+  LOG_LEVEL: "INFO"

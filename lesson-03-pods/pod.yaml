@@ -1,0 +1,22 @@
+apiVersion: v1                    # Kubernetes API version
+kind: Pod                         # Resource type
+metadata:
+  name: k8s-lab-pod               # Pod name
+  labels:                         # Key-value labels to identify the pod
+    app: k8s-lab                  # Label "app" with value "k8s-lab"
+    tier: backend                 # Label "tier" with value "backend"
+    environment: dev              # Label "environment" with value "dev"
+  annotations:                    # Extra metadata (not used for selection)
+    description: "Sample Go app for the Kubernetes lab"
+    owner: "gean"
+    version: "1.0.0"
+spec:
+  containers:
+    - name: app                   # Container name inside the pod
+      image: k8s-lab-app:1.0     # Docker image (built in lesson 2)
+      imagePullPolicy: Never      # Don't pull from registry (use local)
+      ports:
+        - containerPort: 8080     # Port the container exposes
+      env:                        # Environment variables
+        - name: APP_NAME
+          value: "k8s-lab-pod"

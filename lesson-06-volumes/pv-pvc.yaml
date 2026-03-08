@@ -1,0 +1,29 @@
+# pv-pvc.yaml — Persistent volume (survives pod deletion)
+---
+# PersistentVolume — cluster resource (admin creates it)
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lab-pv
+spec:
+  capacity:
+    storage: 1Gi                         # Volume size
+  accessModes:
+    - ReadWriteOnce                      # One node at a time can mount read/write
+  persistentVolumeReclaimPolicy: Retain  # Keeps data even after PVC is deleted
+  hostPath:                              # Type: folder on the node (dev only, NOT for prod)
+    path: /tmp/k8s-lab-data
+    type: DirectoryOrCreate              # Creates the directory if it doesn't exist
+
+---
+# PersistentVolumeClaim — storage request (dev uses it)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lab-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce                      # Must match the PV
+  resources:
+    requests:
+      storage: 500Mi                     # Requests 500Mi (PV has 1Gi, so it fits)

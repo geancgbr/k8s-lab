@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: k8s-lab-rs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: k8s-lab
+      managed-by: replicaset
+  template:
+    metadata:
+      labels:
+        app: k8s-lab
+        managed-by: replicaset
+    spec:
+      containers:
+        - name: app
+          image: k8s-lab-app:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080

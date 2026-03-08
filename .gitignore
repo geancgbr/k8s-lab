@@ -1,0 +1,16 @@
+# Go
+bin/
+vendor/
+
+# GoLand / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Binary
+k8s-lab-app

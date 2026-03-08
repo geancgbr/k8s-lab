@@ -1,0 +1,24 @@
+# pod-with-pvc.yaml — Pod that uses the PersistentVolumeClaim
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-with-pvc
+  labels:
+    app: k8s-lab
+spec:
+  containers:
+    - name: app
+      image: k8s-lab-app:1.0
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 8080
+      env:
+        - name: DATA_DIR
+          value: "/data"
+      volumeMounts:
+        - name: persistent-data
+          mountPath: /data               # App reads/writes to /data
+  volumes:
+    - name: persistent-data
+      persistentVolumeClaim:
+        claimName: lab-pvc               # References the PVC created above

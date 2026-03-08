@@ -13,25 +13,6 @@ Each lesson has its own YAML manifests and step-by-step instructions.
 | Go | 1.22+ | [go.dev](https://go.dev/dl/) |
 | GoLand | 2024.1+ | [jetbrains.com](https://www.jetbrains.com/go/) |
 
-## 📁 Project Structure
-
-```
-k8s-lab/
-├── app/                            # Go app (sample API)
-│   ├── main.go                     # Source code
-│   ├── go.mod                      # Dependencies
-│   └── Dockerfile                  # Docker image
-├── lesson-01-intro/                # What is Kubernetes
-├── lesson-02-setup/                # Creating and running Kubernetes
-├── lesson-03-pods/                 # Pods, Labels and Annotations
-├── lesson-04-services/             # Services and ConfigMap
-├── lesson-05-deployments/          # ReplicaSets and Deployments
-├── lesson-06-volumes/              # Data storage with Volumes
-├── lesson-07-probes/               # Liveness and Readiness Probes
-├── lesson-08-hpa/                  # Horizontal Pod Autoscaler
-└── README.md
-```
-
 ## 🏗️ Sample App
 
 A simple REST API built with **Go + gorilla/mux**, used throughout the lessons to demonstrate each K8s concept.
@@ -65,34 +46,6 @@ docker build -t k8s-lab-app:1.0 .
 ```
 
 > **With Minikube:** run `eval $(minikube docker-env)` before building so the image is available inside the cluster.
-
----
-
-## 📚 Lesson Index
-
-### [Lesson 1 — What is Kubernetes](lesson-01-intro/README.md)
-Core concepts: cluster, control plane, nodes, pods, containers.
-
-### [Lesson 2 — Creating and running Kubernetes](lesson-02-setup/README.md)
-Minikube setup, first `kubectl` commands, dashboard.
-
-### [Lesson 3 — Pods, Labels and Annotations](lesson-03-pods/README.md)
-Create pods via YAML, use labels and annotations, filter with selectors.
-
-### [Lesson 4 — Services and ConfigMap](lesson-04-services/README.md)
-Expose pods with ClusterIP/NodePort/LoadBalancer, externalize config with ConfigMap.
-
-### [Lesson 5 — Scaling with ReplicaSets and Deployments](lesson-05-deployments/README.md)
-Ensure replicas, rolling updates, rollback.
-
-### [Lesson 6 — Data storage with Volumes](lesson-06-volumes/README.md)
-emptyDir, hostPath, PersistentVolume and PersistentVolumeClaim.
-
-### [Lesson 7 — Availability and reliability with Probes](lesson-07-probes/README.md)
-Liveness, Readiness and Startup probes.
-
-### [Lesson 8 — Autoscaling with HPA](lesson-08-hpa/README.md)
-Horizontal Pod Autoscaler, metrics-server, load testing.
 
 ---
 
